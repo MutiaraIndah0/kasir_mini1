@@ -1,5 +1,7 @@
 //Pertemuan 8
+import 'models/exceptions.dart';
 import 'models/models.dart';
+
 // minggu ke 1
 /*import 'package:kasir_mini1/models/transaksi.dart';
 
@@ -62,6 +64,27 @@ import 'models/produk_minuman.dart' show ProdukMinuman;*/
     print('${produk.nama}: pajak Rp${produk.hitungPajak()}');
     }
   }*/
+
+//pertemuan 10
+
+void main(){
+  final produk = ProdukMakanan.restok('MKN001', 'Nasi Goreng', 15000, 20);
+  final keranjang = Keranjang()..tambah(produk, jumlah: 5);
+
+  try {
+    final transaksi = keranjang.checkout();
+    print('Checkout berhasil: ${transaksi.idTransaksi}');
+  } on StokTidakCukupException catch (e) {
+    print('Gagal: ${e.pesan}');
+  } on KeranjangKosongException catch (e) {
+    print('Gagal: ${e.pesan}');
+  } finally {
+    print('Proses checkout selesai diproses.');
+  }
+  print(produk.catatan ?? 'Belum ada catatan');
+  print(produk.waktuRestockTerakhir);
+
+}
 
 
 
